@@ -95,11 +95,12 @@ pieza.Parent = personaje</pre>
   <h3>La tabla del costado (leaderstats)</h3>
 <pre>local stats = Instance.new("Folder")
 stats.Name = "leaderstats"   <span class="c">-- con este nombre, Roblox lo muestra en la lista del costado</span>
-for _, nombre in ipairs({"Puntos", "Vueltas", "Armadura"}) do
+for _, nombre in ipairs({"Points", "Wins", "Armor"}) do   <span class="c">-- en inglés (Clase 9)</span>
     local v = Instance.new("IntValue"); v.Name = nombre; v.Parent = stats
 end
 stats.Parent = jugador</pre>
-  <p>¡Truco de Roblox! Si a un jugador le ponés una carpeta llamada <b>leaderstats</b> (así, en inglés y en minúscula), Roblox muestra lo que hay adentro en la <b>lista de jugadores</b>, arriba a la derecha.</p>
+  <p>¡Truco de Roblox! Si a un jugador le ponés una carpeta llamada <b>leaderstats</b> (así, en inglés y en minúscula), Roblox muestra lo que hay adentro en la <b>lista de jugadores</b>, arriba a la derecha. En la compu se abre con la tecla <b>Tab</b>; en el celu, con las <b>tres rayitas</b> → <b>Clasificación</b>.</p>
+  <div class="bien">🏆 <b>Wins</b> (Clase 8) quiere decir "victorias": cuántas veces llegaste arriba. Antes se llamaba <b>Vueltas</b>. No sirve para comprar nada: solo muestra cuántas veces ganaste. Ver también <a href="../construir/tabla-server.html">la tabla del server</a>.</div>
 
   <h3>Reglas: el script que conecta todo</h3>
   <p>En <b>ServerScriptService → Reglas</b> hay un Script cortito que usa a Partida:</p>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wins y la tabla del server — Mi libro de Roblox</title>
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body data-pagina="construir/tabla-server.html">
+<div class="hoja">
+  <h2>🏆 Wins y la tabla del server</h2>
+  <div class="necesitas">🧭 <b class="t">Antes de esto tenés que conocer:</b> <a href="../antes/la-lista.html">la lista (Explorer)</a>, <a href="../antes/las-caracteristicas.html">las características (Properties)</a> y <a href="../antes/editor-y-output.html">el editor de scripts</a>.</div>
+
+  <h3>1. La lista de jugadores (Tab)</h3>
+  <p>En la compu apretás <b>Tab</b>. En el celu tocás las <b>tres rayitas</b> → <b>Clasificación</b>. Ahí ves:</p>
+  <div class="dibujo">
+    <svg width="360" height="130" viewBox="0 0 360 130" font-family="Segoe UI, Arial" font-size="14">
+      <rect x="5" y="5" width="350" height="120" rx="10" fill="#1f2a44"/>
+      <g fill="#fff" font-weight="700"><text x="15" y="32">Player</text><text x="140" y="32">Points</text><text x="210" y="32">Wins</text><text x="270" y="32">Armor</text></g>
+      <a href="../codigo/partida.html"><g fill="#ffd728"><text x="15" y="65">DYLAN</text><text x="140" y="65">8200</text><text x="210" y="65">5</text><text x="270" y="65">3</text></g></a>
+      <g fill="#ccc"><text x="15" y="95">Amigo</text><text x="140" y="95">4100</text><text x="210" y="95">2</text><text x="270" y="95">1</text></g>
+    </svg>
+  </div>
+  <ul>
+    <li>⭐ <b>Points</b> (puntos): tu mejor puntaje.</li>
+    <li>🏆 <b>Wins</b> (en inglés: "victorias"): cuántas veces llegaste arriba. <b>No sirve para comprar nada</b>: solo cuenta.</li>
+    <li>🛡️ <b>Armor</b> (armadura): cuántas piezas tenés ahora.</li>
+  </ul>
+  <div class="ojo">💡 Antes se llamaba <b>Vueltas</b>, pero era lo mismo que Wins. Por eso le cambiamos el nombre.</div>
+  <a class="enlace codigo" href="../codigo/partida.html"><span class="emoji">📋</span><span>¿Cómo funciona por dentro?<br><b>Partida</b> (ModuleScript): la carpeta <b>leaderstats</b>.</span></a>
+
+  <h3>2. La tabla del lobby</h3>
+  <p>En el lobby hay un cartel grande: <b>🏆 SERVER TOP PLAYERS</b> (los mejores del server). Muestra a los que están jugando <b>ahora</b>, en este servidor:</p>
+  <div class="dibujo">
+    <svg width="560" height="100" viewBox="0 0 560 100" font-family="Segoe UI, Arial" font-size="13" text-anchor="middle">
+      <defs><marker id="fts" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+      <text x="55" y="45" font-size="26">👥</text><text x="55" y="75">jugadores</text>
+      <path d="M95 45 L140 45" stroke="#333" stroke-width="3" marker-end="url(#fts)"/>
+      <a href="../codigo/partida.html"><rect x="145" y="25" width="120" height="40" rx="10" fill="#e3f9e5"/><text x="205" y="50">leaderstats</text></a>
+      <path d="M270 45 L315 45" stroke="#333" stroke-width="3" marker-end="url(#fts)"/>
+      <rect x="320" y="25" width="110" height="40" rx="10" fill="#ffd728"/><text x="375" y="50">ordenar</text>
+      <path d="M435 45 L475 45" stroke="#333" stroke-width="3" marker-end="url(#fts)"/>
+      <text x="515" y="45" font-size="24">📋</text><text x="515" y="75">cartel</text>
+    </svg>
+  </div>
+  <p>Tiene 2 partes: <b>🏆 MOST WINS</b> (más victorias) y <b>⭐ MOST POINTS</b> (más puntos). El primero tiene corona 👑. Se actualiza cada 3 segundos.</p>
+  <div class="ojo">❓ <b>¿Por qué sacamos "Mejores del mundo"?</b> Para leer a jugadores de <b>todos</b> los servidores, Roblox tiene que dar permiso. En Studio decía "No se pudo leer". La del server no necesita permiso: solo mira a los que están acá.</div>
+
+  <h3>Hacerlo a mano</h3>
+  <ol>
+    <li>En la lista (Explorer), abrí <b>Workspace → Lobby</b>.</li>
+    <li>Buscá el bloque <b>TablaServer</b>. Adentro tiene una <b>SurfaceGui</b> llamada <b>Pantalla</b>.</li>
+    <li>En <b>Pantalla</b> hay un <b>Titulo</b> (TextLabel) y una <b>Lista</b> (ScrollingFrame = cuadro que se desliza).</li>
+    <li>El script escribe una fila (TextLabel) por cada jugador adentro de <b>Lista</b>.</li>
+  </ol>
+  <a class="enlace codigo" href="#codigo"><span class="emoji">📋</span><span>¿Cómo funciona por dentro?<br><b>TablaServer</b> (Script en ServerScriptService).</span></a>
+
+  <h3 id="codigo">3. El script TablaServer</h3>
+<pre>-- Hace la lista de los jugadores del server ordenada por una estadística ("Wins" o "Points")
+local function ordenar(stat)
+    local todos = {}
+    for _, jugador in ipairs(Players:GetPlayers()) do
+        local v = jugador:FindFirstChild("leaderstats") and jugador.leaderstats:FindFirstChild(stat)
+        if v then table.insert(todos, {nombre = jugador.DisplayName, valor = v.Value}) end
+    end
+    table.sort(todos, function(a, b) return a.valor > b.valor end)
+    return todos
+end</pre>
+  <ol>
+    <li><code>Players:GetPlayers()</code> da la lista de todos los jugadores del server.</li>
+    <li>De cada uno saca el número de <b>leaderstats</b> (Wins o Points).</li>
+    <li><code>table.sort</code> los ordena: el más grande primero.</li>
+  </ol>
+<pre>parte("🏆 MOST WINS", "Wins", "🏆")
+parte("⭐ MOST POINTS", "Points", "⭐")</pre>
+  <p>La función <code>parte</code> escribe un título y abajo una fila por jugador. ¡Se usa 2 veces!</p>
+
+  <h3 id="guardado">4. ¿Por qué no se guardan mis logros?</h3>
+  <p>Todo se guarda en Roblox con un <b>DataStore</b> (en inglés: "almacén de datos"): tus Wins, puntos, niveles, 💰 y logros.</p>
+  <ul>
+    <li>🧪 <b>En Studio</b> no se guarda, porque está apagado el permiso. Para prenderlo: <b>Home → Game Settings → Security</b> → prendé <b>Enable Studio Access to API Services</b> ("dejar que Studio use los servicios de Roblox") → <b>Save</b>.</li>
+    <li>🌐 <b>En el juego de verdad</b> sí se guarda, pero solo si la versión nueva está <b>publicada</b>: <b>File → Publish to Roblox</b>.</li>
+  </ul>
+  <div class="ojo">⚠️ Si el permiso está prendido, lo que hagas probando en Studio <b>también se guarda</b> en tu cuenta de verdad.</div>
+</div>
+<script src="../nav.js"></script>
+</body>
+</html>

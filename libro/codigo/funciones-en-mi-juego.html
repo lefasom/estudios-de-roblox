@@ -92,7 +92,7 @@ Partida.atrapar(jugador)</pre>
     <tr><td><code>comprar(jugador, stat)</code></td><td>quién y qué mejora</td><td>Si tenés 💰, te sube un nivel.</td></tr>
     <tr><td><code>ralentizar(jugador, segundos, dueno)</code></td><td>quién, cuánto, de quién era el globo</td><td>Te hace caminar lento.</td></tr>
     <tr><td><a href="mejoras.html">🎈 Juguetes</a></td><td><code>plantarGlobo(herramienta)</code></td><td>el globo que tenés en la mano</td><td>Lo deja donde estás parado.</td></tr>
-    <tr><td rowspan="7"><a href="trampas.html">🧱 Trampas</a></td><td><code>calcularDificultad()</code></td><td>nada</td><td>Mira las vueltas de todos. Sale la dificultad (0 a 5).</td></tr>
+    <tr><td rowspan="7"><a href="trampas.html">🧱 Trampas</a></td><td><code>calcularDificultad()</code></td><td>nada</td><td>Mira las Wins de todos. Sale la dificultad (0 a 5).</td></tr>
     <tr><td><code>elegirEscalon()</code></td><td>nada</td><td>Sale un escalón libre al azar (más seguido cerca de la cima), o <code>nil</code>.</td></tr>
     <tr><td><code>pisando(esc, alto)</code></td><td>un escalón</td><td>Sale la lista de jugadores parados arriba.</td></tr>
     <tr><td><code>restaurar(k)</code></td><td>el número de escalón</td><td>Lo deja como era antes de la trampa.</td></tr>
@@ -110,6 +110,8 @@ Partida.atrapar(jugador)</pre>
     <tr><td><code>revisar(jugador)</code></td><td>quién</td><td>Si llegaste a una meta: da el 💰 y el cartel.</td></tr>
     <tr><td><code>nuevaMision(d)</code></td><td>tus datos</td><td>Te agrega una misión al azar que no tengas.</td></tr>
     <tr><td><a href="logros-y-tienda.html#tienda">🛒 Partida</a></td><td><code>comprarConRobux(jugador, producto, recibo)</code></td><td>quién, qué compró y el número de recibo</td><td>Entrega la compra una sola vez. Sale <code>true</code> si quedó guardada.</td></tr>
+    <tr><td rowspan="2"><a href="../construir/tabla-server.html#codigo">🏆 TablaServer</a></td><td><code>ordenar(stat)</code></td><td>"Wins" o "Puntos"</td><td>Sale la lista de jugadores del server, el más grande primero.</td></tr>
+    <tr><td><code>actualizar()</code></td><td>nada</td><td>Borra el cartel del lobby y lo escribe de nuevo. No sale nada.</td></tr>
   </table></div>
 
   <h3>🕵️ Juego de detective</h3>

@@ -21,11 +21,11 @@ local QUEDA_MIN, QUEDA_MAX = 25, 45   -- segundos en un escalón antes de mudars
 local PROB_ATRAS = 2 / 3          -- el 66% de las veces el dado te manda para ATRÁS</pre>
 
   <h3>📈 La dificultad</h3>
-  <p>Cada 2 segundos el script mira cuántas <b>Vueltas</b> ganó cada jugador del servidor. El que tiene más manda. Ese número (de 0 a 5) es la <b>dificultad</b>.</p>
+  <p>Cada 2 segundos el script mira cuántas <b>Wins</b> (victorias) tiene cada jugador del servidor. El que tiene más manda. Ese número (de 0 a 5) es la <b>dificultad</b>.</p>
   <div class="dibujo">
     <svg width="560" height="110" viewBox="0 0 560 110" font-family="Segoe UI, Arial" font-size="13" text-anchor="middle">
       <defs><marker id="fdi" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
-      <rect x="10" y="35" width="120" height="40" rx="10" fill="#ffd728"/><text x="70" y="60" font-weight="700">🏆 Vueltas</text>
+      <rect x="10" y="35" width="120" height="40" rx="10" fill="#ffd728"/><text x="70" y="60" font-weight="700">🏆 Wins</text>
       <path d="M135 55 L180 55" stroke="#333" stroke-width="3" marker-end="url(#fdi)"/>
       <rect x="185" y="35" width="120" height="40" rx="10" fill="#ffb3a7"/><text x="245" y="60" font-weight="700">📈 Dificultad</text>
       <path d="M310 45 L350 22" stroke="#333" stroke-width="3" marker-end="url(#fdi)"/>

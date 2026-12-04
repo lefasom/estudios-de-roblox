@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 9 — Mi libro de Roblox</title>
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body data-pagina="clases/clase-9.html">
+<div class="hoja">
+  <h2>🏫 Clase 9 — El juego en inglés y la portada</h2>
+  <p><b>Fecha:</b> 3 de diciembre de 2026</p>
+  <div class="bien">✅ <b>Lo que hicimos hoy</b>:
+    <ul>
+      <li>🇬🇧 Todo lo que <b>ve el jugador</b> ahora está en <b>inglés</b>: carteles, menús, mensajes, logros y la tienda.</li>
+      <li>🌎 Aprendimos a <a href="#idioma"><b>cambiar el idioma</b></a> del juego en Roblox (Localization).</li>
+      <li>🖼️ Hicimos la <b>portada</b> del juego: <b>Climb the Worm Tower</b> ("Subí la torre de los gusanos").</li>
+    </ul>
+  </div>
+
+  <h3>¿Por qué en inglés?</h3>
+  <p>Roblox recomienda más los juegos en inglés, porque lo entiende gente de todo el mundo. Y Roblox puede <b>traducirlo solo</b> al español para los que hablan español.</p>
+
+  <h3>¿Qué cambió y qué NO cambió?</h3>
+  <div class="dibujo">
+    <svg width="560" height="150" viewBox="0 0 560 150" font-family="Segoe UI, Arial" font-size="14" text-anchor="middle">
+      <rect x="10" y="10" width="260" height="130" rx="12" fill="#e3f9e5"/>
+      <text x="140" y="35" font-weight="700">✅ En inglés (lo ve el jugador)</text>
+      <text x="140" y="65">"🛡️ SAFE ZONE"</text>
+      <text x="140" y="90">"A worm caught you!"</text>
+      <text x="140" y="115">Points · Wins · Armor</text>
+      <rect x="290" y="10" width="260" height="130" rx="12" fill="#fff3c4"/>
+      <text x="420" y="35" font-weight="700">🇦🇷 En español (lo ves vos)</text>
+      <text x="420" y="65">nombres: Partida, Gusanos…</text>
+      <text x="420" y="90">variables: jugador, escalon…</text>
+      <text x="420" y="115">-- los comentarios</text>
+    </svg>
+  </div>
+  <div class="ojo">💡 Por eso el libro sigue sirviendo: los scripts se llaman igual. Solo cambiaron los <b>textos entre comillas</b> que ve el jugador.</div>
+
+  <h3>Palabras que cambiaron</h3>
+  <table>
+    <tr><th>Antes</th><th>Ahora</th></tr>
+    <tr><td>Puntos / Armadura</td><td>Points / Armor</td></tr>
+    <tr><td>ZONA SEGURA</td><td>SAFE ZONE</td></tr>
+    <tr><td>¡LLEGASTE!</td><td>YOU MADE IT!</td></tr>
+    <tr><td>📊 Niveles · 📜 Misiones · 🏅 Logros · 🛒 Tienda</td><td>📊 Levels · 📜 Quests · 🏅 Badges · 🛒 Shop</td></tr>
+    <tr><td>¡Mareado!</td><td>Dizzy!</td></tr>
+    <tr><td>Tool <b>BateJuguete</b> · Tool <b>Globo</b></td><td>Tool <b>Bat</b> · Tool <b>Balloon</b> (el nombre del Tool se ve en la mochila)</td></tr>
+  </table>
+  <a class="enlace codigo" href="../codigo/partida.html"><span class="emoji">📋</span><span>¿Cómo funciona por dentro?<br><b>Partida</b>: los mensajes y las <b>leaderstats</b>.</span></a>
+  <a class="enlace codigo" href="../codigo/logros-y-tienda.html#lista"><span class="emoji">📋</span><span><b>ListaLogros</b>: los logros, misiones y la tienda, ahora en inglés.</span></a>
+
+  <h3 id="idioma">🌎 Cómo cambiar el idioma del juego en Roblox</h3>
+  <p>Hay que decirle a Roblox que el juego está en inglés. Así lo traduce solo al español (y a otros idiomas) para cada jugador.</p>
+  <div class="dibujo">
+    <svg width="560" height="100" viewBox="0 0 560 100" font-family="Segoe UI, Arial" font-size="13" text-anchor="middle">
+      <defs><marker id="fc9" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+      <rect x="5" y="30" width="120" height="40" rx="10" fill="#e3f9e5"/><text x="65" y="55">create.roblox.com</text>
+      <path d="M130 50 L160 50" stroke="#333" stroke-width="3" marker-end="url(#fc9)"/>
+      <rect x="165" y="30" width="100" height="40" rx="10" fill="#e3f9e5"/><text x="215" y="55">tu juego</text>
+      <path d="M270 50 L300 50" stroke="#333" stroke-width="3" marker-end="url(#fc9)"/>
+      <rect x="305" y="30" width="110" height="40" rx="10" fill="#ffd728"/><text x="360" y="55">Localization</text>
+      <path d="M420 50 L450 50" stroke="#333" stroke-width="3" marker-end="url(#fc9)"/>
+      <rect x="455" y="30" width="100" height="40" rx="10" fill="#ffd728"/><text x="505" y="55">English 🇬🇧</text>
+    </svg>
+  </div>
+  <ol>
+    <li>Entrá a <b>create.roblox.com</b> → <b>Creations</b> (creaciones).</li>
+    <li>Tocá tu juego.</li>
+    <li>En el menú de la izquierda, buscá <b>Localization</b> (traducción).</li>
+    <li>En <b>Source language</b> (idioma original) elegí <b>English</b> (inglés).</li>
+    <li>Prendé <b>Automatic translation</b> (traducción automática) para los idiomas que quieras, por ejemplo <b>Spanish</b> (español).</li>
+    <li>Guardá.</li>
+  </ol>
+  <div class="ojo">💡 La traducción automática a veces tarda un rato en aparecer. Los nombres de los jugadores no se traducen.</div>
+
+  <h3>⚠️ Para que todos jueguen la versión nueva</h3>
+  <ol>
+    <li>En Studio: <b>File → Save to Roblox</b> (guardar en Roblox).</li>
+    <li>Después: <b>File → Publish to Roblox</b> (publicar en Roblox). Sin esto, la gente sigue jugando la versión vieja.</li>
+  </ol>
+
+  <h3>🖼️ La portada</h3>
+  <p>Sacamos una foto del juego en Studio (con el Gusano Grande subiendo) y le pusimos el título con letras grandes.</p>
+  <p><img src="icono-juego.png" alt="Ícono del juego" width="200" style="border-radius:16px"></p>
+  <p>Está en la carpeta <code>portada/</code>:</p>
+  <ul>
+    <li><b>icono-512x512.png</b>: el <b>Icon</b> (ícono, la figurita cuadrada).</li>
+    <li><b>miniatura-1920x1080.png</b>: el <b>Thumbnail</b> (miniatura, la foto grande).</li>
+  </ul>
+  <h3>Cómo subirla a Roblox</h3>
+  <ol>
+    <li>Entrá a <b>create.roblox.com</b> → <b>Creations</b> (creaciones).</li>
+    <li>Tocá tu juego → <b>Configure</b> → <b>Places</b> (o <b>Basic Settings</b>).</li>
+    <li>En <b>Icon</b>, subí <b>icono-512x512.png</b>.</li>
+    <li>En <b>Thumbnails</b>, subí <b>miniatura-1920x1080.png</b>.</li>
+    <li>Cambiá el <b>Name</b> (nombre) a <b>Climb the Worm Tower</b>.</li>
+    <li><b>Save</b> (guardar). Roblox revisa las imágenes antes de mostrarlas.</li>
+  </ol>
+
+  <h3>Palabras nuevas</h3>
+  <ul>
+    <li><b>Thumbnail</b>: miniatura, la foto que aparece cuando buscás el juego.</li>
+    <li><b>Icon</b>: ícono, la figurita cuadrada del juego.</li>
+    <li><b>Source language</b>: el idioma en el que está escrito el juego.</li>
+  </ul>
+
+  <h3>Desafíos para practicar 💪</h3>
+  <div class="reto">⭐ <b>Fácil:</b> Buscá en Studio el cartel <b>CartelAyuda</b> del lobby y leé qué dice en inglés. ¿Lo entendés?</div>
+  <div class="reto">⭐⭐ <b>Medio:</b> En ListaLogros, cambiale el nombre a un logro (en inglés).</div>
+  <div class="reto">⭐⭐⭐ <b>Difícil:</b> Sacá otra foto de la torre en Studio y hacé tu propia portada.</div>
+</div>
+<script src="../nav.js"></script>
+</body>
+</html>

@@ -28,6 +28,7 @@ const PARTES = [
     ["construir/juguetes.html", "Juguetes, bate y bananas"],
     ["construir/lobby.html", "El lobby: la isla donde aparecés"],
     ["construir/trampas.html", "Bloques trampa y el dado"],
+    ["construir/tabla-server.html", "Wins y la tabla del server"],
   ]},
   { emoji: "💻", titulo: "Código (scripts)", paginas: [
     ["codigo/que-es-un-script.html", "¿Qué es un script?"],
@@ -57,6 +58,8 @@ const PARTES = [
     ["clases/clase-5.html", "Clase 5 — Bloques trampa, el dado y la dificultad (26/11/2026)"],
     ["clases/clase-6.html", "Clase 6 — Clima que cambia solo y paraguas con equilibrio (26/11/2026)"],
     ["clases/clase-7.html", "Clase 7 — Misiones, logros y tienda (27/11/2026)"],
+    ["clases/clase-8.html", "Clase 8 — Wins, tabla del server y guardado (03/12/2026)"],
+    ["clases/clase-9.html", "Clase 9 — El juego en inglés y la portada (03/12/2026)"],
     ["clases/lo-que-viene.html", "¿Y ahora? ¡A aprender a programar!"],
   ]},
 ];

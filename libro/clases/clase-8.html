@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 8 — Mi libro de Roblox</title>
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body data-pagina="clases/clase-8.html">
+<div class="hoja">
+  <h2>🏫 Clase 8 — Wins, tabla del server y guardado</h2>
+  <p><b>Fecha:</b> 3 de diciembre de 2026</p>
+  <div class="bien">✅ <b>Lo que hicimos hoy</b> (tocá cada cosa para ver cómo se hace):
+    <ul>
+      <li>🏆 <a href="../construir/tabla-server.html"><b>Wins</b></a>: en la lista de jugadores (Tab), <b>Vueltas</b> ahora se llama <b>Wins</b>.</li>
+      <li>📋 <a href="../construir/tabla-server.html#codigo"><b>Tabla del server</b></a> en el lobby: más Wins y más puntos de los que están jugando.</li>
+      <li>🗑️ Sacamos el cartel <b>"Mejores del mundo (top 100)"</b>: necesitaba un permiso de Roblox.</li>
+      <li>💾 <a href="../construir/tabla-server.html#guardado"><b>Guardado</b></a>: averiguamos por qué no se guardaban los logros.</li>
+    </ul>
+  </div>
+
+  <h3>De Vueltas a Wins</h3>
+  <div class="dibujo">
+    <svg width="460" height="90" viewBox="0 0 460 90" font-family="Segoe UI, Arial" font-size="15" text-anchor="middle">
+      <defs><marker id="fc8" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+      <rect x="20" y="25" width="140" height="40" rx="10" fill="#ddd"/><text x="90" y="50">🔁 Vueltas</text>
+      <path d="M170 45 L280 45" stroke="#333" stroke-width="3" marker-end="url(#fc8)"/>
+      <text x="225" y="35" font-size="12">nuevo nombre</text>
+      <a href="../codigo/partida.html"><rect x="290" y="25" width="140" height="40" rx="10" fill="#ffd728"/><text x="360" y="50">🏆 Wins</text></a>
+    </svg>
+  </div>
+
+  <h3>Los scripts de esta clase</h3>
+  <a class="enlace codigo" href="../construir/tabla-server.html#codigo"><span class="emoji">📋</span><span><b>TablaServer</b> (Script) — ¡nuevo! (antes era TablaMundo)<br>Ordena a los jugadores del server.</span></a>
+  <a class="enlace codigo" href="../codigo/partida.html"><span class="emoji">📋</span><span><b>Partida</b> — cambió<br>leaderstats con <b>Wins</b>; ya no guarda la tabla del mundo; avisa en Output si no puede guardar.</span></a>
+  <a class="enlace codigo" href="../codigo/trampas.html"><span class="emoji">🧱</span><span><b>Trampas</b> — cambió<br>La dificultad ahora mira las <b>Wins</b>.</span></a>
+
+  <h3>Palabras nuevas</h3>
+  <ul>
+    <li><b>Wins</b>: victorias, las veces que ganaste.</li>
+    <li><b>Server</b> (servidor): la compu de Roblox donde juegan juntos los que están en tu partida.</li>
+    <li><b>DataStore</b>: el lugar de Roblox donde se guardan tus cosas para la próxima vez.</li>
+    <li><b>Publish</b>: publicar, hacer que la versión nueva sea la que juega todo el mundo.</li>
+  </ul>
+
+  <h3>Desafíos para practicar 💪</h3>
+  <div class="reto">⭐ <b>Fácil:</b> En TablaServer, cambiá <code>CADA = 3</code> por 10. ¿Qué cambia?</div>
+  <div class="reto">⭐⭐ <b>Medio:</b> Agregale a la tabla del lobby una tercera parte: <b>🛡️ MÁS ARMADURA</b>. (Pista: llamá otra vez a <code>parte(...)</code>.)</div>
+  <div class="reto">⭐⭐⭐ <b>Difícil:</b> Hacé que la tabla muestre solo los 5 primeros de cada parte.</div>
+</div>
+<script src="../nav.js"></script>
+</body>
+</html>
